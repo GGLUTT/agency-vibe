@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRONOS DEVELOPMENTS | Cinematic Luxury Real Estate</title>
+  <meta name="description" content="Witness the fusion of architecture and performance. Experience an interactive cinematic flight across our luxury estate timeline.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#d4af37',
+            charcoal: '#080808',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-black text-white">
+
+  <div id="preloader" class="fixed inset-0 bg-black z-[9999] flex flex-col items-center justify-center transition-all duration-1000 ease-out">
+    <div class="relative w-28 h-28 mb-8">
+      <!-- Rotating outer border -->
+      <svg class="w-full h-full animate-spin-slow" viewBox="0 0 100 100">
+        <circle class="text-white/5" stroke-width="1.5" stroke="currentColor" fill="transparent" r="46" cx="50" cy="50"/>
+        <circle class="text-gold" stroke-width="2" stroke-dasharray="290" stroke-dashoffset="120" stroke-linecap="round" stroke="currentColor" fill="transparent" r="46" cx="50" cy="50"/>
+      </svg>
+      <!-- Center loader percent -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <span class="text-gold font-light text-[10px] tracking-wider uppercase mb-1">BUFFER</span>
+        <span class="font-light text-lg text-white hud-font tracking-wide" id="preloader-percentage">0%</span>
+      </div>
+    </div>
+    <h3 class="text-xs uppercase tracking-[0.4em] text-white/50 mb-2 font-light">Vision to Reality</h3>
+    <p class="text-[9px] tracking-[0.25em] text-gold uppercase animate-pulse">Initializing 4K Cinematic Stream</p>
+  </div>
+
+  <div class="relative h-[900vh]">
+    <div class="sticky top-0 w-screen h-screen bg-black overflow-hidden">
+      
+      <div class="absolute inset-0 w-full h-full z-0">
+        <!-- Video 1: Exterior Construction Timelapse -->
+        <video id="video-exterior" class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none" muted playsinline preload="auto">
+          <source src="img/video-exterior.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Video 2: Luxury Residence Interior -->
+        <video id="video-interior" class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none" muted playsinline preload="auto">
+          <source src="img/video-interior.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Video 3: Underground Garage & Supercar -->
+        <video id="video-garage" class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none" muted playsinline preload="auto">
+          <source src="img/video-garage.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div id="black-overlay" class="absolute inset-0 bg-black pointer-events-none z-40 transition-opacity duration-75 opacity-0"></div>
+      
+      <!-- Cinematic Vignette Overlay -->
+      <div class="absolute inset-0 vignette-overlay z-10"></div>
+
+      <div class="absolute inset-0 z-50 flex flex-col justify-between pointer-events-none p-6 md:p-10 select-none">
+        
+        <header class="w-full flex justify-between items-center pointer-events-auto">
+          <a href="#" class="group flex flex-col text-left">
+            <span class="font-light tracking-[0.4em] text-sm md:text-base text-white group-hover:text-gold transition-colors duration-300">K R O N O S</span>
+            <span class="text-[8px] uppercase tracking-[0.4em] text-white/40 font-semibold -mt-1 group-hover:text-gold/60 transition-colors duration-300">D E V E L O P M E N T S</span>
+          </a>
+
+          <!-- Middle Quick Navigation Links (Desktop) -->
+          <nav class="hidden lg:flex items-center gap-10 text-[9px] uppercase tracking-[0.3em] text-white/50">
+            <button onclick="scrollToPhase(0)" class="nav-link-premium hover:text-white hover:scale-105 transition-all duration-300">01 / Construction</button>
+            <span class="text-white/10">|</span>
+            <button onclick="scrollToPhase(0.34)" class="nav-link-premium hover:text-white hover:scale-105 transition-all duration-300">02 / Residence</button>
+            <span class="text-white/10">|</span>
+            <button onclick="scrollToPhase(0.67)" class="nav-link-premium hover:text-white hover:scale-105 transition-all duration-300">03 / Garage & Fleet</button>
+          </nav>
+
+          <!-- Right: Audio, Inquire and Burger Toggle -->
+          <div class="flex items-center">
+            <!-- Audio Toggle (Desktop) -->
+            <button id="soundwave-toggle" onclick="toggleAudio()" class="hidden sm:flex mr-4 px-4 py-3 border border-white/10 hover:border-gold text-white items-center gap-3 transition-all duration-300 soundwave-paused bg-black/15 backdrop-blur-sm">
+              <span class="text-[8px] uppercase tracking-[0.25em] hud-font text-white/50">AMBIENT SYNTH</span>
+              <div class="soundwave-container">
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+              </div>
+            </button>
+            
+            <!-- Inquire CTA Button (Desktop) -->
+            <button onclick="openInquiryModal()" class="hidden sm:block px-5 py-3 border border-white/20 hover:border-gold hover:text-gold text-[9px] uppercase tracking-[0.25em] transition-all duration-300 font-semibold bg-black/15 backdrop-blur-sm">
+              INQUIRE NOW
+            </button>
+
+            <!-- Responsive Hamburger Button (Mobile only) -->
+            <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 border border-white/10 hover:border-gold bg-black/25 backdrop-blur-sm rounded z-[120]">
+              <span class="w-5 h-[1px] bg-white transition-all duration-300 origin-center" id="burger-line-1"></span>
+              <span class="w-5 h-[1px] bg-white transition-all duration-300 origin-center" id="burger-line-2"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- DYNAMIC TYPOGRAPHY LAYERS -->
+        <main class="w-full flex-grow flex items-center justify-center relative">
+          
+          <!-- PHASE 1 DYNAMIC CROSSFADING TEXT -->
+          <div id="phase1-text-container" class="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-500 opacity-0">
+            <div id="p1-text-1" class="absolute font-light text-2xl sm:text-4xl md:text-7xl tracking-[0.25em] text-center uppercase opacity-0 transition-custom-all transform translate-y-4">
+              Vision to Reality
+            </div>
+            <div id="p1-text-2" class="absolute font-light text-2xl sm:text-4xl md:text-7xl tracking-[0.25em] text-center uppercase opacity-0 transition-custom-all transform translate-y-4">
+              Building the Future
+            </div>
+            <div id="p1-text-3" class="absolute font-light text-2xl sm:text-4xl md:text-7xl tracking-[0.25em] text-center uppercase opacity-0 transition-custom-all transform translate-y-4">
+              The Masterpiece
+            </div>
+          </div>
+
+          <!-- PHASE 2 TEXT: BOTTOM LEFT ELEGANT -->
+          <div id="phase2-text-container" class="absolute left-0 bottom-16 sm:bottom-12 md:bottom-6 pointer-events-none opacity-0 transition-custom-all transform translate-y-6 flex flex-col">
+            <span class="text-[9px] uppercase tracking-[0.35em] text-gold font-semibold mb-2">STAGE 02 / THE FINISHED ESTATE</span>
+            <h2 class="font-extralight text-2xl sm:text-4xl md:text-6xl tracking-[0.15em] uppercase text-white leading-tight">
+              Uncompromised<br>Living
+            </h2>
+          </div>
+
+          <!-- PHASE 3 TEXT: CENTERED GLOWING -->
+          <div id="phase3-text-container" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-custom-all transform translate-y-6">
+            <span class="text-[9px] uppercase tracking-[0.4em] text-gold font-semibold mb-3">STAGE 03 / PRIVATE GALLERY</span>
+            <h2 class="font-light text-2xl sm:text-4xl md:text-7xl tracking-[0.25em] uppercase text-white glow-text-white text-center leading-none">
+              Your Fleet Awaits
+            </h2>
+          </div>
+
+          <!-- INTERACTIVE BLUEPRINT OVERLAY (PHASE 1) -->
+          <div id="blueprint-overlay" class="absolute inset-y-0 left-0 flex items-center justify-start pointer-events-none z-30 opacity-0 transition-luxury max-w-md w-full pr-4 sm:pr-0">
+            <div class="glass-panel p-5 sm:p-6 rounded border border-gold/10 pointer-events-auto max-h-[65vh] overflow-y-auto w-full text-left">
+              <span class="text-[8px] uppercase tracking-[0.3em] text-gold font-bold block mb-1">SECTION 01.4 // STRUCTURAL GRID</span>
+              <h4 class="text-sm font-light uppercase tracking-widest text-white mb-2.5">Architectural Blueprint</h4>
+              
+              <!-- Styled SVG Blueprint Grid -->
+              <div class="w-full h-28 bg-black/40 border border-white/10 relative rounded overflow-hidden p-1 mb-3">
+                <svg class="w-full h-full text-gold/25" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d="M 0,25 L 100,25 M 0,50 L 100,50 M 0,75 L 100,75 M 25,0 L 25,100 M 50,0 L 50,100 M 75,0 L 75,100" stroke="currentColor" stroke-width="0.25" stroke-dasharray="1,1"/>
+                  <rect x="15" y="15" width="35" height="45" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                  <rect x="50" y="30" width="35" height="50" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                  <circle cx="32" cy="37" r="8" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2"/>
+                  <line x1="15" y1="10" x2="50" y2="10" stroke="#fff" stroke-width="0.5"/>
+                  <text x="32" y="8" font-size="3" fill="#fff" text-anchor="middle" font-family="monospace">12.50M</text>
+                </svg>
+                <div class="absolute bottom-1 right-2 text-[6px] font-mono text-white/30">SCALE: 1:250</div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-2.5 hud-font text-[8px] text-white/50">
+                <div>
+                  <span class="text-white block font-semibold">FOOTPRINT</span>
+                  1,200 sq.m span
+                </div>
+                <div>
+                  <span class="text-white block font-semibold">FOUNDATION</span>
+                  Raft & micro-piles
+                </div>
+                <div>
+                  <span class="text-white block font-semibold">CLIMATE RATE</span>
+                  Passivhaus standard
+                </div>
+                <div>
+                  <span class="text-white block font-semibold">SEISMIC GRADE</span>
+                  Class IV dampening
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE MATERIAL HOTSPOTS (PHASE 2) -->
+          <div id="interior-hotspots" class="absolute inset-0 z-45 pointer-events-none opacity-0 transition-luxury">
+            <!-- Hotspot 1: Travertine wall -->
+            <div class="hotspot pointer-events-auto" style="top: 35%; left: 32%;" onclick="openHotspotDetails('stone')">
+              <div class="hotspot-pulse"></div>
+              <div class="hotspot-inner"></div>
+            </div>
+            <!-- Hotspot 2: Walnut finishings -->
+            <div class="hotspot pointer-events-auto" style="top: 60%; left: 68%;" onclick="openHotspotDetails('wood')">
+              <div class="hotspot-pulse"></div>
+              <div class="hotspot-inner"></div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE VEHICLE CONFIGURATOR PANEL (PHASE 3) -->
+          <div id="phase3-visualizer" class="absolute inset-x-0 bottom-12 z-30 opacity-0 transition-luxury flex flex-col md:flex-row justify-between items-center gap-4 pointer-events-auto max-w-full">
+            <div class="text-left max-w-md bg-black/35 p-4 rounded border border-white/5 backdrop-blur-sm w-full md:w-auto">
+              <span class="text-[8px] uppercase tracking-[0.35em] text-gold font-bold mb-1 block">STAGE 03 / HYPERCAR GALLERY</span>
+              <h3 class="text-base sm:text-lg font-light uppercase tracking-widest text-white mb-1" id="selected-car-name">APOLLO HYPERCAR</h3>
+              <p class="text-[9px] text-white/50 leading-relaxed font-light" id="selected-car-desc">
+                A full-carbon track weapon integrated directly into your private elevator platform, ready for dispatch at a keystroke.
+              </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2.5 bg-black/45 p-2 rounded border border-white/5 backdrop-blur-sm select-none">
+              <button onclick="selectCar('apollo')" id="car-btn-apollo" class="car-tab-btn active px-3 py-2 border border-gold text-gold text-[8px] uppercase tracking-[0.2em] font-semibold transition-all">01 / APOLLO</button>
+              <button onclick="selectCar('atlas')" id="car-btn-atlas" class="car-tab-btn px-3 py-2 border border-white/20 text-white/60 text-[8px] uppercase tracking-[0.2em] font-semibold hover:border-white hover:text-white transition-all">02 / ATLAS SUV</button>
+              <button onclick="selectCar('helios')" id="car-btn-helios" class="car-tab-btn px-3 py-2 border border-white/20 text-white/60 text-[8px] uppercase tracking-[0.2em] font-semibold hover:border-white hover:text-white transition-all">03 / HELIOS GT</button>
+            </div>
+          </div>
+
+        </main>
+
+        <!-- FOOTER HUD OVERLAY WITH TELEMETRY -->
+        <footer class="w-full flex justify-between items-end pointer-events-auto">
+          <!-- Left HUD: Compass Gyro & Telemetry -->
+          <div class="hud-font text-[9px] text-white/40 flex flex-col gap-2.5 pointer-events-none text-left">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></div>
+              <span class="text-white tracking-widest">DRONE FEED // ACTIVE</span>
+            </div>
+            
+            <!-- Compass & Gimbal Widget -->
+            <div class="flex items-center gap-3 pointer-events-auto">
+              <svg id="hud-gimbal-compass" class="w-8 h-8 text-gold/60 transform transition-transform duration-75" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1,1"/>
+                <line x1="18" y1="2" x2="18" y2="34" stroke="currentColor" stroke-width="0.25"/>
+                <line x1="2" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="0.25"/>
+                <polygon points="18,5 15,12 21,12" fill="currentColor"/>
+                <text x="18" y="16" font-size="4" fill="currentColor" text-anchor="middle" font-family="sans-serif">N</text>
+              </svg>
+              <div class="flex flex-col text-[7px] text-white/30 font-mono tracking-widest leading-none">
+                <span>GIMBAL: ACTIVE</span>
+                <span>ROLL: <span id="hud-gimbal-roll" class="text-white">0.0°</span></span>
+              </div>
+            </div>
+            
+            <div class="hidden sm:block">GRID: 40°37'52.3"N &nbsp; 14°21'43.6"E</div>
+          </div>
+
+          <!-- Center: Scroll Guide Indicator -->
+          <div id="scroll-guide-indicator" class="flex flex-col items-center gap-2 text-white/40 mx-auto transition-opacity duration-500">
+            <div class="w-[1px] h-8 bg-gradient-to-b from-white/40 to-transparent animate-bounce"></div>
+            <span class="text-[7px] uppercase tracking-[0.4em] text-center">SCROLL TO FLY</span>
+          </div>
+
+          <!-- Right: Current Elevation HUD (Decluttered unified readout) -->
+          <div class="hud-font text-[9px] text-white/40 text-right flex flex-col gap-1.5">
+            <div>ALTITUDE: <span id="hud-elevation" class="text-white font-mono font-semibold">35.0M</span></div>
+            <div>VELOCITY: <span id="hud-speed" class="text-gold font-mono font-semibold">0.0M/S</span></div>
+            <div>STABILITY: <span id="hud-battery" class="text-white font-mono">98%</span></div>
+          </div>
+        </footer>
+
+      </div>
+
+      <!-- 4. Right side specs block (simplified & absolute positioned for transitions) -->
+      <div class="fixed right-10 top-1/3 z-50 pointer-events-none hidden xl:flex flex-col gap-6 text-right hud-font text-[9px] text-white/40">
+        <!-- Phase 1 Specs -->
+        <div id="hud-spec-exterior" class="border-r border-white/10 pr-4 py-2 transition-all duration-700 opacity-0 translate-x-4">
+          <div class="text-gold font-semibold text-[10px] tracking-widest mb-1.5">ESTATE SPECS</div>
+          <div>LOCATION: AMALFI, ITA</div>
+          <div>SITE AREA: 4,800 M²</div>
+          <div>DELIVERY: Q4 2027</div>
+        </div>
+
+        <!-- Phase 2 Specs -->
+        <div id="hud-spec-interior" class="border-r border-white/10 pr-4 py-2 transition-all duration-700 opacity-0 translate-x-4 hidden">
+          <div class="text-gold font-semibold text-[10px] tracking-widest mb-1.5">INTERIOR SPECS</div>
+          <div>LIVING AREA: 820 M²</div>
+          <div>CEILINGS: 4.5M</div>
+          <div>STONE: TRAVERTINE</div>
+        </div>
+
+        <!-- Phase 3 Specs -->
+        <div id="hud-spec-garage" class="border-r border-white/10 pr-4 py-2 transition-all duration-700 opacity-0 translate-x-4 hidden">
+          <div class="text-gold font-semibold text-[10px] tracking-widest mb-1.5">GARAGE SPECS</div>
+          <div>CAPACITY: 6 CARS</div>
+          <div>SECURITY: BIOMETRIC</div>
+          <div>CONTROL: SMART MATRIX</div>
+        </div>
+      </div>
+
+      <!-- 5. MINIMALIST SCROLL PROGRESS INDICATOR (z-50) -->
+      <div class="fixed right-4 top-1/4 h-1/2 w-[2px] bg-white/10 rounded-full z-50 overflow-hidden flex flex-col justify-between">
+        <!-- Filling Indicator -->
+        <div id="scroll-progress-indicator" class="w-full bg-gold h-0 rounded-full transition-all duration-75"></div>
+      </div>
+      
+      <!-- Labels for progress bar -->
+      <div class="fixed right-8 top-1/4 h-1/2 z-50 flex flex-col justify-between text-[7px] tracking-widest text-white/30 pointer-events-none uppercase text-right leading-none py-1 hidden sm:flex">
+        <div>EXTERIOR</div>
+        <div>INTERIOR</div>
+        <div>GARAGE</div>
+      </div>
+
+    </div> <!-- End Sticky Window -->
+  </div> <!-- End Scroll Container Wrapper -->
+
+  <!-- B. LUXURY STATIC FOOTER (Scrolls into view after the sticky flight) -->
+  <footer class="relative bg-charcoal text-white py-20 px-6 md:px-16 border-t border-white/10 z-50 text-left">
+    <div class="max-w-7xl mx-auto flex flex-col gap-16">
+      
+      <!-- Top Row: Grid Directory -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-8">
+        <!-- Brand Info -->
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col">
+            <span class="font-light tracking-[0.4em] text-base text-white">K R O N O S</span>
+            <span class="text-[8px] uppercase tracking-[0.4em] text-white/40 font-semibold -mt-1">D E V E L O P M E N T S</span>
+          </div>
+          <p class="text-xs font-light text-white/50 leading-relaxed max-w-xs mt-2">
+            Pioneering premium architecture and engineering marvels. We build timeless masterpieces at the crossroads of land, luxury, and technology.
+          </p>
+        </div>
+        
+        <!-- Navigation Links Directory -->
+        <div class="flex flex-col gap-4">
+          <h5 class="text-[10px] uppercase tracking-[0.25em] font-semibold text-gold hud-font">DIRECTORY</h5>
+          <ul class="flex flex-col gap-2.5 text-xs font-light text-white/60">
+            <li><button onclick="scrollToPhase(0)" class="footer-link hover:text-white">01 / Construction Phase</button></li>
+            <li><button onclick="scrollToPhase(0.34)" class="footer-link hover:text-white">02 / Residence Interiors</button></li>
+            <li><button onclick="scrollToPhase(0.67)" class="footer-link hover:text-white">03 / Vehicle Vault</button></li>
+            <li><button onclick="openInquiryModal()" class="footer-link hover:text-white text-left">04 / Schedule Appointment</button></li>
+          </ul>
+        </div>
+        
+        <!-- Socials Directory -->
+        <div class="flex flex-col gap-4">
+          <h5 class="text-[10px] uppercase tracking-[0.25em] font-semibold text-gold hud-font">CONNECT</h5>
+          <ul class="flex flex-col gap-2.5 text-xs font-light text-white/60">
+            <li><a href="#" class="footer-link hover:text-white">Instagram</a></li>
+            <li><a href="#" class="footer-link hover:text-white">LinkedIn</a></li>
+            <li><a href="#" class="footer-link hover:text-white">Vimeo Cinema</a></li>
+            <li><a href="#" class="footer-link hover:text-white">Journal Publication</a></li>
+          </ul>
+        </div>
+        
+        <!-- Inquiries / Address Info -->
+        <div class="flex flex-col gap-4">
+          <h5 class="text-[10px] uppercase tracking-[0.25em] font-semibold text-gold hud-font">INQUIRIES</h5>
+          <div class="flex flex-col gap-3 text-xs font-light text-white/50">
+            <div>
+              <span class="block text-[9px] uppercase tracking-wider text-white/30 hud-font">EMAIL COORDINATES</span>
+              <a href="mailto:inquire@kronos-developments.com" class="hover:text-gold transition-colors duration-200 text-white/80">inquire@kronos-developments.com</a>
+            </div>
+            <div>
+              <span class="block text-[9px] uppercase tracking-wider text-white/30 hud-font">MILAN CENTRAL STATION</span>
+              Via della Moscova 24, Milan, Italy
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Middle Row: Large Branding Statement -->
+      <div class="border-t border-white/5 pt-12 text-center select-none">
+        <h1 class="font-extralight tracking-[0.5em] text-4xl sm:text-6xl md:text-8xl text-white/5 uppercase leading-none my-4">
+          CRAFTING LEGACIES
+        </h1>
+      </div>
+      
+      <!-- Bottom Row: Copyright and legal -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-[9px] uppercase tracking-[0.2em] text-white/30 hud-font border-t border-white/5 pt-8">
+        <div>&copy; 2026 KRONOS DEVELOPMENTS. ALL RIGHTS RESERVED.</div>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors duration-200">PRIVACY REGULATION</a>
+          <span>/</span>
+          <a href="#" class="hover:text-white transition-colors duration-200">TERMS OF SERVICE</a>
+        </div>
+      </div>
+      
+    </div>
+  </footer>
+
+  <!-- C. FULL-SCREEN GLASSMORPHIC MOBILE MENU OVERLAY (z-[110]) -->
+  <div id="mobile-menu" class="fixed inset-0 z-[110] bg-black/95 backdrop-blur-xl flex flex-col justify-between p-8 pt-28 opacity-0 pointer-events-none transition-all duration-500 text-left">
+    <!-- Links List -->
+    <div class="flex flex-col gap-6 text-xl sm:text-2xl font-light uppercase tracking-[0.15em] text-white">
+      <button onclick="mobileNavTo(0)" class="hover:text-gold text-left transition-colors duration-300">01 / Construction</button>
+      <button onclick="mobileNavTo(0.34)" class="hover:text-gold text-left transition-colors duration-300">02 / Residence</button>
+      <button onclick="mobileNavTo(0.67)" class="hover:text-gold text-left transition-colors duration-300">03 / Garage & Fleet</button>
+      
+      <div class="w-12 h-[1px] bg-white/10 my-2"></div>
+      
+      <!-- Audio Toggle Button (Mobile) -->
+      <button onclick="mobileToggleAudio()" class="hover:text-gold text-left transition-colors duration-300 flex items-center gap-3">
+        <span>04 / AMBIENT SOUND</span>
+        <span id="mobile-audio-status" class="text-[9px] uppercase tracking-[0.2em] text-gold font-bold bg-gold/10 px-2 py-0.5 rounded">OFF</span>
+      </button>
+      
+      <button onclick="mobileNavToInquire()" class="hover:text-gold text-left transition-colors duration-300">05 / Inquire Now</button>
+    </div>
+    
+    <!-- Footer Coordinates -->
+    <div class="border-t border-white/10 pt-8 hud-font text-[9px] text-white/40 flex flex-col gap-2.5">
+      <div class="font-semibold text-white tracking-[0.3em]">K R O N O S</div>
+      <div>MILAN HQ // AMALFI ESTATE</div>
+      <div>TEL: +39 02 8394 2003</div>
+    </div>
+  </div>
+
+  <!-- D. MATERIAL DETAILS SIDEBAR DRAWER (z-[90]) -->
+  <div id="hotspot-drawer" class="fixed right-0 top-0 h-screen w-full sm:w-96 glass-panel-heavy z-[90] p-8 md:p-12 flex flex-col justify-between info-drawer pointer-events-auto text-left">
+    <div>
+      <!-- Close Button -->
+      <button onclick="closeHotspotDetails()" class="text-white/40 hover:text-white mb-8 transition-colors duration-200 pointer-events-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      
+      <div id="hotspot-content" class="text-white">
+        <!-- Content gets replaced by JS -->
+      </div>
+    </div>
+    
+    <div class="border-t border-white/10 pt-6">
+      <button onclick="openInquiryModal()" class="w-full py-4 border border-gold hover:bg-gold hover:text-black text-[9px] uppercase tracking-[0.2em] font-semibold text-gold transition-colors duration-300 pointer-events-auto">
+        REQUEST DETAILS & SAMPLES
+      </button>
+    </div>
+  </div>
+
+  <!-- E. CONTACT & PRIVATE INQUIRY MODAL (z-[100]) -->
+  <div id="inquiry-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeInquiryModal()"></div>
+    
+    <!-- Content Card -->
+    <div class="relative w-full max-w-lg mx-4 glass-panel-heavy p-8 md:p-10 rounded-lg transform scale-95 transition-all duration-500" id="inquiry-modal-content">
+      <!-- Close Button -->
+      <button onclick="closeInquiryModal()" class="absolute top-6 right-6 text-white/40 hover:text-white transition-colors duration-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      
+      <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold block mb-2">PRIVATE ACCESS</span>
+      <h3 class="text-2xl font-light tracking-[0.1em] uppercase mb-6 text-white">Acquisition Inquiry</h3>
+      
+      <form id="inquiry-form" onsubmit="submitInquiryForm(event)" class="flex flex-col gap-5 text-left pointer-events-auto">
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1 hud-font">FULL NAME</label>
+          <input type="text" required class="w-full px-4 py-3 premium-input text-sm" placeholder="e.g. Sterling H. Vance">
+        </div>
+        
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1 hud-font">EMAIL ADDRESS</label>
+          <input type="email" required class="w-full px-4 py-3 premium-input text-sm" placeholder="e.g. sterling@vanceholdings.com">
+        </div>
+        
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1 hud-font">INTERESTED SECTION</label>
+          <select id="inquiry-section" class="w-full px-4 py-3 premium-input text-sm text-white/70 appearance-none bg-black cursor-pointer">
+            <option value="exterior">Phase 1 - The Construction & Estate</option>
+            <option value="interior">Phase 2 - The Residence Interiors</option>
+            <option value="garage">Phase 3 - The Garage & Car Gallery</option>
+            <option value="all" selected>Full Development Portfolio</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1 hud-font">MESSAGE</label>
+          <textarea rows="3" class="w-full px-4 py-3 premium-input text-sm resize-none" placeholder="Provide details regarding your acquisition timeline or request a private presentation..."></textarea>
+        </div>
+        
+        <button type="submit" class="mt-4 w-full py-4 bg-gold text-black font-semibold text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-colors duration-300">
+          SUBMIT ACQUISITION DOSSIER
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-8 right-8 z-[110] glass-panel-heavy border-[#d4af37] px-6 py-4 rounded translate-y-24 opacity-0 transition-all duration-500 flex items-center gap-3">
+    <div class="w-2 h-2 rounded-full bg-gold animate-pulse"></div>
+    <span class="text-[10px] uppercase tracking-widest text-white hud-font" id="toast-message">Application Submitted</span>
+  </div>
+
+  <!-- Core JavaScript Logic -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
