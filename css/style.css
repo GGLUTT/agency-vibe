@@ -325,7 +325,7 @@ video {
   background: var(--color-gold);
 }
 
-/* Datepicker & Checkbox Aesthetics */
+/* Datepicker & Checkbox & Dropdown Aesthetics */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg);
   cursor: pointer;
@@ -335,9 +335,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   accent-color: var(--color-gold);
 }
 
+/* Fix dropdown option contrast bug on Windows/Chrome */
+select option {
+  background-color: #121215 !important;
+  color: #ffffff !important;
+  padding: 8px 12px;
+}
+
+select {
+  color-scheme: dark;
+}
+
 /* 3D Top-Down Architectural Cutaway Floorplan Styles */
 .floorplan-cutaway-frame {
-  background: #0f1015;
+  background: #0d0e12;
   border: 1px solid rgba(212, 175, 55, 0.25);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 0, 0, 0.9);
   position: relative;
@@ -345,30 +356,30 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .floorplan-grid-overlay {
   background-image: 
-    linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .floorplan-room-card {
   position: relative;
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  background: rgba(20, 22, 28, 0.7);
-  backdrop-filter: blur(8px);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 20, 26, 0.85);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 
 .floorplan-room-card:hover, .floorplan-room-card.active {
-  background: rgba(212, 175, 55, 0.14);
+  background: rgba(212, 175, 55, 0.12);
   border-color: var(--color-gold);
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
-  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  transform: translateY(-2px);
 }
 
 .floorplan-room-card.booked {
-  background: rgba(255, 50, 50, 0.06);
-  border-color: rgba(255, 50, 50, 0.25);
+  background: rgba(255, 50, 50, 0.05);
+  border-color: rgba(255, 50, 50, 0.2);
   cursor: not-allowed;
 }
 

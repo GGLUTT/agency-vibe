@@ -905,104 +905,144 @@ window.submitInquiryForm = function(e) {
 // =========================================================================
 
 let bookingViewMode = 'cutaway'; // 'cutaway' or 'facade'
-let currentSelectedRoomId = 'master-suite';
+let currentSelectedRoomId = 'suite-501';
 
 const cutawayFloorplanRooms = [
   {
-    id: 'master-suite',
-    unitNumber: '501-A',
-    title: 'Master Suite Sanctuary',
-    category: 'Master Bedroom',
-    area: '78 m²',
-    beds: '1 King Bed • Ocean Balcony',
-    view: 'Direct Amalfi Coast View',
+    id: 'suite-501',
+    unitNumber: 'SUITE 501',
+    floor: 5,
+    title: 'Sky Penthouse Master Sanctuary',
+    category: 'PENTHOUSE',
+    area: '340 m²',
+    beds: '4 Bedrooms • 5 Baths',
+    view: '360° Tyrrhenian Sea & Amalfi Cliff',
     priceNight: 2800,
     priceSale: '$4,200,000',
     status: 'AVAILABLE',
-    badge: 'MASTER SUITE',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    features: ['Custom King Bed with Italian Linen', 'En-Suite Marble Bath with Sunken Tub', 'Motorized Blackout Shades', 'Direct Terrace Access'],
+    badge: 'VIP PENTHOUSE',
+    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+    features: ['Private Rooftop Helipad Access', 'Infinity Edge Swimming Pool', 'Private Biometric Elevator', 'Integrated Smart Home Matrix'],
     gridClass: 'col-span-12 sm:col-span-6'
   },
   {
-    id: 'living-salon',
-    unitNumber: '501-B',
-    title: 'Grand Living Salon & Lounge',
-    category: 'Living Room',
-    area: '95 m²',
-    beds: 'Sectional Sofa • Media Lounge',
-    view: '360° Glass Panoramic View',
+    id: 'suite-502',
+    unitNumber: 'SUITE 502',
+    floor: 5,
+    title: 'Crown Horizon Penthouse',
+    category: 'PENTHOUSE',
+    area: '290 m²',
+    beds: '3 Bedrooms • 4 Baths',
+    view: 'Panoramic Coastline View',
     priceNight: 2400,
     priceSale: '$3,600,000',
-    status: 'AVAILABLE',
-    badge: 'GRAND SALON',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    features: ['Double L-Shaped Velvet Sofa', 'Integrated OLED Media Console', 'Architectural Fireplace', 'Solid Oak Wood Floorboards'],
+    status: 'RESERVED',
+    badge: 'EXCLUSIVE PENTHOUSE',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    features: ['Outdoor Heated Hydrotherapy Spa', 'Custom Italian Travertine Finishing', 'Private Wine Cellar', 'Floor-to-Ceiling Motorized Glass'],
     gridClass: 'col-span-12 sm:col-span-6'
   },
   {
-    id: 'kitchen-dining',
-    unitNumber: '501-C',
-    title: 'Gourmet Kitchen & Dining Pavilion',
-    category: 'Kitchen & Dining',
-    area: '54 m²',
-    beds: '6-Seater Dining Table • Wine Bar',
-    view: 'Cliffside Panorama',
+    id: 'suite-401',
+    unitNumber: 'SUITE 401',
+    floor: 4,
+    title: 'Amalfi Royal Ocean Suite',
+    category: 'ROYAL SUITE',
+    area: '230 m²',
+    beds: '3 Bedrooms • 3 Baths',
+    view: 'Direct Ocean View',
     priceNight: 1950,
     priceSale: '$2,850,000',
     status: 'AVAILABLE',
-    badge: 'GOURMET KITCHEN',
-    image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
-    features: ['Custom Italian Cabinetry', 'Sub-Zero & Gaggenau Appliances', 'Granite Island Breakfast Bar', 'Climate-Controlled Wine Cellar'],
-    gridClass: 'col-span-12 sm:col-span-4'
+    badge: 'ROYAL LEVEL',
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    features: ['Wraparound Sun Terrace', 'Teak Wood Finishing', 'Designer Chef Kitchen', 'Acoustic Soundproofing'],
+    gridClass: 'col-span-12 sm:col-span-6'
   },
   {
-    id: 'guest-suite',
-    unitNumber: '501-D',
-    title: 'Executive Guest Sanctuary',
-    category: 'Guest Bedroom',
-    area: '48 m²',
-    beds: '1 Queen Bed • En-Suite Shower',
-    view: 'Bay View',
+    id: 'suite-402',
+    unitNumber: 'SUITE 402',
+    floor: 4,
+    title: 'Sunset Panorama Suite',
+    category: 'ROYAL SUITE',
+    area: '210 m²',
+    beds: '2 Bedrooms • 3 Baths',
+    view: 'West Sunset View',
     priceNight: 1750,
     priceSale: '$2,500,000',
     status: 'AVAILABLE',
-    badge: 'GUEST SUITE',
-    image: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=80',
-    features: ['Queen Bed with Oak Headboard', 'Built-in Walnut Wardrobe', 'Acoustic Soundproofing', 'Private Balcony'],
-    gridClass: 'col-span-12 sm:col-span-4'
+    badge: 'ROYAL LEVEL',
+    image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+    features: ['Private Plunge Pool', 'Marble Spa Bathrooms', 'Smart Lighting Matrix', 'Sub-Zero Appliances'],
+    gridClass: 'col-span-12 sm:col-span-6'
   },
   {
-    id: 'hydro-spa',
-    unitNumber: '501-E',
-    title: 'Travertine Hydro-Spa Bathroom',
-    category: 'Spa Bathroom',
-    area: '35 m²',
-    beds: 'Freestanding Bath • Rain Shower',
-    view: 'Secluded Courtyard View',
+    id: 'suite-301',
+    unitNumber: 'SUITE 301',
+    floor: 3,
+    title: 'Executive Duplex Loft A',
+    category: 'EXECUTIVE DUPLEX',
+    area: '180 m²',
+    beds: '2 Bedrooms • 2 Baths',
+    view: 'Cliff & Bay View',
     priceNight: 1400,
     priceSale: '$1,950,000',
-    status: 'RESERVED',
-    badge: 'WELLNESS SPA',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    features: ['Honed Travertine Walls & Flooring', 'Dual Vanity Sinks with Dornbracht Fixtures', 'Walk-in Steam Rain Shower', 'Heated Flooring Matrix'],
-    gridClass: 'col-span-12 sm:col-span-4'
+    status: 'AVAILABLE',
+    badge: 'DUPLEX LEVEL',
+    image: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=80',
+    features: ['Double-Height Ceilings (6M)', 'Mezzanine Master Lounge', 'Automated Blinds', 'Private Balcony'],
+    gridClass: 'col-span-12 sm:col-span-6'
   },
   {
-    id: 'sky-terrace',
-    unitNumber: '501-F',
-    title: 'Sky Infinity Terrace & Lounge Pool',
-    category: 'Outdoor Terrace',
-    area: '110 m²',
-    beds: 'Sunbeds • Heated Plunge Pool',
-    view: '180° Amalfi Coastline Horizon',
-    priceNight: 3200,
-    priceSale: '$5,000,000',
+    id: 'suite-302',
+    unitNumber: 'SUITE 302',
+    floor: 3,
+    title: 'Executive Duplex Loft B',
+    category: 'EXECUTIVE DUPLEX',
+    area: '175 m²',
+    beds: '2 Bedrooms • 2 Baths',
+    view: 'Bay View',
+    priceNight: 1350,
+    priceSale: '$1,880,000',
+    status: 'RESERVED',
+    badge: 'DUPLEX LEVEL',
+    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80',
+    features: ['Contemporary Open-Plan', 'Polished Concrete & Oak', 'Integrated Audio System', 'Dual Vanity Baths'],
+    gridClass: 'col-span-12 sm:col-span-6'
+  },
+  {
+    id: 'suite-201',
+    unitNumber: 'SUITE 201',
+    floor: 2,
+    title: 'Garden Mediterranean Villa',
+    category: 'GARDEN VILLA',
+    area: '260 m²',
+    beds: '3 Bedrooms • 3 Baths',
+    view: 'Private Garden & Sea View',
+    priceNight: 1600,
+    priceSale: '$2,300,000',
     status: 'AVAILABLE',
-    badge: 'INFINITY TERRACE',
+    badge: 'GARDEN LEVEL',
     image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
-    features: ['Heated Infinity Pool overlooking Amalfi', 'Outdoor Summer Kitchen & Barbecue', 'Teak Sun Loungers & Daybeds', 'Automated Ambient Night Lighting'],
-    gridClass: 'col-span-12'
+    features: ['Private Olive Grove Courtyard', 'Outdoor Kitchen & Firepit', 'Direct Pool Walkout', 'Zen Water Feature'],
+    gridClass: 'col-span-12 sm:col-span-6'
+  },
+  {
+    id: 'suite-101',
+    unitNumber: 'SUITE 101',
+    floor: 1,
+    title: 'Wellness & Hydro-Spa Loft',
+    category: 'WELLNESS SPA',
+    area: '140 m²',
+    beds: '1 Bedroom • 2 Baths',
+    view: 'Botanical Garden View',
+    priceNight: 950,
+    priceSale: '$1,350,000',
+    status: 'AVAILABLE',
+    badge: 'WELLNESS LEVEL',
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+    features: ['Direct Spa & Sauna Access', 'Private Hammam Room', 'Hydro-Massage Bath', 'Purified Oxygen HVAC'],
+    gridClass: 'col-span-12 sm:col-span-6'
   }
 ];
 
@@ -1054,19 +1094,19 @@ function renderInteractiveDiagram() {
   }
 }
 
-// 1. TOP-DOWN 3D ARCHITECTURAL CUTAWAY FLOORPLAN RENDERER
+// 1. TOP-DOWN 3D ARCHITECTURAL CUTAWAY FLOORPLAN RENDERER (CLEAN MINIMALIST SLOTS)
 function renderTopDownCutawayFloorplan(container) {
   let html = `
     <div class="flex justify-between items-center mb-5 border-b border-white/10 pb-3">
       <div class="flex items-center gap-3">
         <div class="w-2.5 h-2.5 rounded-full bg-gold animate-ping"></div>
-        <span class="hud-font text-[10px] uppercase tracking-widest text-gold font-semibold">3D TOP-DOWN CUTAWAY BLUEPRINT</span>
+        <span class="hud-font text-[10px] uppercase tracking-widest text-gold font-semibold">BUILDING RESIDENCES BLUEPRINT</span>
       </div>
-      <span class="hud-font text-[8px] text-white/40 uppercase tracking-widest">CLICK ANY ROOM TO SELECT</span>
+      <span class="hud-font text-[8px] text-white/40 uppercase tracking-widest">SELECT ANY UNIT SLOT</span>
     </div>
 
-    <!-- Architectural Cutaway Grid Canvas (Visualized Room Layout) -->
-    <div class="floorplan-grid-overlay p-4 rounded border border-white/10 grid grid-cols-12 gap-3 relative">
+    <!-- Minimalist Architectural Unit Slots Grid -->
+    <div class="floorplan-grid-overlay p-4 rounded border border-white/10 grid grid-cols-12 gap-3.5 relative">
   `;
 
   cutawayFloorplanRooms.forEach(room => {
@@ -1076,21 +1116,21 @@ function renderTopDownCutawayFloorplan(container) {
     html += `
       <div 
         onclick="selectCutawayRoom('${room.id}')"
-        class="floorplan-room-card ${room.gridClass} ${isSelected ? 'active' : ''} ${isBooked ? 'booked' : ''} p-4 rounded flex flex-col justify-between min-h-[110px]"
+        class="floorplan-room-card ${room.gridClass} ${isSelected ? 'active' : ''} ${isBooked ? 'booked' : ''} p-4 rounded flex justify-between items-center transition-all"
       >
-        <div class="flex justify-between items-start">
-          <div>
-            <span class="text-[8px] uppercase tracking-widest text-gold font-bold hud-font block mb-0.5">${room.badge}</span>
-            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">${room.title}</h4>
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="hud-font text-sm font-bold text-white tracking-wider">${room.unitNumber}</span>
+            <span class="text-[8px] px-2 py-0.5 rounded font-mono ${isBooked ? 'status-badge-reserved' : 'status-badge-available'}">
+              ${room.status}
+            </span>
           </div>
-          <span class="text-[8px] px-2 py-0.5 rounded font-mono ${isBooked ? 'status-badge-reserved' : 'status-badge-available'}">
-            ${room.status}
-          </span>
+          <div class="text-[9px] text-white/40 uppercase tracking-widest hud-font">${room.category}</div>
         </div>
 
-        <div class="flex justify-between items-end mt-4 border-t border-white/10 pt-2 text-[9px] hud-font">
-          <span class="text-white/50 font-mono">${room.area} • ${room.beds}</span>
-          <span class="text-gold font-bold font-mono">$${room.priceNight.toLocaleString()} <span class="text-[7px] text-white/40">/ NIGHT</span></span>
+        <div class="text-right">
+          <span class="hud-font text-sm font-bold text-gold block">$${room.priceNight.toLocaleString()}</span>
+          <span class="text-[7px] uppercase tracking-wider text-white/40 font-mono">PER NIGHT</span>
         </div>
       </div>
     `;
