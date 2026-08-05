@@ -61,8 +61,19 @@ function preloadVideos() {
     preloaderPercent.textContent = percentage + '%';
   }
   
+  // Speed Safeguard: Fallback to stream after 2.5 seconds if loading is slow
+  const fastFallbackTimeout = setTimeout(() => {
+    if (!finished) {
+      console.log("XHR loading taking time, switching to fast video streaming fallback...");
+      finished = true;
+      fallbackPreload();
+    }
+  }, 2500);
+
   Promise.all(promises)
     .then(() => {
+      if (finished && preloader.classList.contains('hidden')) return;
+      clearTimeout(fastFallbackTimeout);
       finished = true;
       preloaderPercent.textContent = '100%';
       setTimeout(() => {
@@ -71,9 +82,10 @@ function preloadVideos() {
           preloader.classList.add('hidden');
         }, 1000);
         initializePage();
-      }, 800);
+      }, 500);
     })
     .catch(err => {
+      clearTimeout(fastFallbackTimeout);
       console.warn("XHR preload failed. Falling back to video element streaming: ", err);
       fallbackPreload();
     });
@@ -190,6 +202,7 @@ function initializePage() {
   });
 
   selectCar('apollo');
+  initBuildingFacade();
   
   window.addEventListener('scroll', handleScroll, { passive: true });
   
@@ -886,3 +899,462 @@ window.submitInquiryForm = function(e) {
     toast.classList.add('translate-y-24', 'opacity-0');
   }, 4000);
 };
+
+// =========================================================================
+// 8. INTERACTIVE LUXURY BUILDING FACADE & APARTMENT BOOKING ENGINE
+// =========================================================================
+
+const buildingData = {
+  floors: [
+    { id: 5, label: 'FLOOR 05 // SKY PENTHOUSE MATRIX', type: 'Penthouse Level' },
+    { id: 4, label: 'FLOOR 04 // PANORAMA ROYAL SUITES', type: 'Royal Level' },
+    { id: 3, label: 'FLOOR 03 // EXECUTIVE DUPLEX LOFTS', type: 'Executive Level' },
+    { id: 2, label: 'FLOOR 02 // AMALFI GARDEN VILLAS', type: 'Villa Level' },
+    { id: 1, label: 'FLOOR 01 // LOBBY, CONCIERGE & SPA', type: 'Amenities Level' },
+  ],
+  units: [
+    {
+      id: '501',
+      floor: 5,
+      unitNumber: '501',
+      title: 'Sky Penthouse Master',
+      subtitle: 'LEVEL 05 PENTHOUSE',
+      area: '340 m²',
+      beds: '4 Bedrooms • 5 Bathrooms',
+      view: '360° Tyrrhenian Sea & Amalfi Cliff',
+      priceNight: 2800,
+      priceSale: '$4,200,000',
+      status: 'AVAILABLE',
+      badge: 'VIP MASTER',
+      image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+      features: ['Private Rooftop Helipad Access', 'Infinity Edge Swimming Pool', 'Private Biometric Elevator', 'Integrated Smart Home Matrix']
+    },
+    {
+      id: '502',
+      floor: 5,
+      unitNumber: '502',
+      title: 'Crown Horizon Suite',
+      subtitle: 'LEVEL 05 PENTHOUSE',
+      area: '290 m²',
+      beds: '3 Bedrooms • 4 Bathrooms',
+      view: 'Panoramic Coastline View',
+      priceNight: 2400,
+      priceSale: '$3,600,000',
+      status: 'RESERVED',
+      badge: 'EXCLUSIVE',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      features: ['Outdoor Heated Hydrotherapy Spa', 'Custom Italian Travertine Finishing', 'Private Wine Cellar', 'Floor-to-Ceiling Motorized Glass']
+    },
+    {
+      id: '401',
+      floor: 4,
+      unitNumber: '401',
+      title: 'Amalfi Royal Ocean Suite',
+      subtitle: 'LEVEL 04 ROYAL SUITE',
+      area: '230 m²',
+      beds: '3 Bedrooms • 3 Bathrooms',
+      view: 'Direct Ocean View',
+      priceNight: 1950,
+      priceSale: '$2,850,000',
+      status: 'AVAILABLE',
+      badge: 'POPULAR',
+      image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      features: ['Wraparound Sun Terrace', 'Teak Wood Finishing', 'Designer Chef Kitchen', 'Acoustic Soundproofing']
+    },
+    {
+      id: '402',
+      floor: 4,
+      unitNumber: '402',
+      title: 'Sunset Panorama Suite',
+      subtitle: 'LEVEL 04 ROYAL SUITE',
+      area: '210 m²',
+      beds: '2 Bedrooms • 3 Bathrooms',
+      view: 'West Sunset View',
+      priceNight: 1750,
+      priceSale: '$2,500,000',
+      status: 'AVAILABLE',
+      badge: 'FEATURED',
+      image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+      features: ['Private Plunge Pool', 'Marble Spa Bathrooms', 'Smart Lighting Matrix', 'Sub-Zero Appliances']
+    },
+    {
+      id: '301',
+      floor: 3,
+      unitNumber: '301',
+      title: 'Executive Duplex Loft A',
+      subtitle: 'LEVEL 03 DUPLEX',
+      area: '180 m²',
+      beds: '2 Bedrooms • 2 Bathrooms',
+      view: 'Cliff & Bay View',
+      priceNight: 1400,
+      priceSale: '$1,950,000',
+      status: 'AVAILABLE',
+      badge: 'DUPLEX',
+      image: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=80',
+      features: ['Double-Height Ceilings (6M)', 'Mezzanine Master Lounge', 'Automated Blinds', 'Private Balcony']
+    },
+    {
+      id: '302',
+      floor: 3,
+      unitNumber: '302',
+      title: 'Executive Duplex Loft B',
+      subtitle: 'LEVEL 03 DUPLEX',
+      area: '175 m²',
+      beds: '2 Bedrooms • 2 Bathrooms',
+      view: 'Bay View',
+      priceNight: 1350,
+      priceSale: '$1,880,000',
+      status: 'RESERVED',
+      badge: 'RESERVED',
+      image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80',
+      features: ['Contemporary Open-Plan', 'Polished Concrete & Oak', 'Integrated Audio System', 'Dual Vanity Baths']
+    },
+    {
+      id: '201',
+      floor: 2,
+      unitNumber: '201',
+      title: 'Garden Mediterranean Villa',
+      subtitle: 'LEVEL 02 GARDEN VILLA',
+      area: '260 m²',
+      beds: '3 Bedrooms • 3 Bathrooms',
+      view: 'Private Garden & Sea',
+      priceNight: 1600,
+      priceSale: '$2,300,000',
+      status: 'AVAILABLE',
+      badge: 'GARDEN VILLA',
+      image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
+      features: ['Private Olive Grove Courtyard', 'Outdoor Kitchen & Firepit', 'Direct Pool Walkout', 'Zen Water Feature']
+    },
+    {
+      id: '101',
+      floor: 1,
+      unitNumber: '101',
+      title: 'Wellness & Spa Loft',
+      subtitle: 'LEVEL 01 RESIDENCE',
+      area: '140 m²',
+      beds: '1 Bedroom • 2 Bathrooms',
+      view: 'Botanical Garden View',
+      priceNight: 950,
+      priceSale: '$1,350,000',
+      status: 'AVAILABLE',
+      badge: 'WELLNESS',
+      image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+      features: ['Direct Spa & Sauna Access', 'Private Hammam Room', 'Hydro-Massage Bath', 'Purified Oxygen HVAC']
+    }
+  ]
+};
+
+let currentSelectedUnitId = '501';
+let currentFloorFilter = 'all';
+
+function initBuildingFacade() {
+  renderFloorTabs();
+  renderBuildingFacade();
+  renderUnitInspector('501');
+}
+
+function renderFloorTabs() {
+  const container = document.getElementById('floor-tabs-container');
+  if (!container) return;
+
+  let html = `
+    <button onclick="filterBuildingFloor('all')" class="floor-tab-btn px-4 py-2 border border-white/20 rounded ${currentFloorFilter === 'all' ? 'active' : 'text-white/60 hover:text-white'}">
+      ALL LEVELS
+    </button>
+  `;
+
+  buildingData.floors.forEach(f => {
+    const isActive = currentFloorFilter === f.id;
+    html += `
+      <button onclick="filterBuildingFloor(${f.id})" class="floor-tab-btn px-4 py-2 border border-white/20 rounded ${isActive ? 'active' : 'text-white/60 hover:text-white'}">
+        FLOOR 0${f.id}
+      </button>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+window.filterBuildingFloor = function(floorId) {
+  currentFloorFilter = floorId;
+  renderFloorTabs();
+  renderBuildingFacade();
+};
+
+function renderBuildingFacade() {
+  const container = document.getElementById('building-visual-facade');
+  if (!container) return;
+
+  const filteredFloors = currentFloorFilter === 'all' 
+    ? buildingData.floors 
+    : buildingData.floors.filter(f => f.id === currentFloorFilter);
+
+  let html = '';
+
+  filteredFloors.forEach(floor => {
+    const floorUnits = buildingData.units.filter(u => u.floor === floor.id);
+
+    html += `
+      <div class="building-floor bg-white/5 border border-white/10 p-3 sm:p-4 rounded flex flex-col gap-2">
+        <div class="flex justify-between items-center hud-font text-[9px] text-white/50 border-b border-white/5 pb-2">
+          <span class="text-gold font-semibold tracking-wider">${floor.label}</span>
+          <span class="font-mono text-white/40">${floorUnits.length} UNITS</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+    `;
+
+    floorUnits.forEach(unit => {
+      const isSelected = unit.id === currentSelectedUnitId;
+      const isBooked = unit.status === 'RESERVED';
+
+      html += `
+        <div 
+          onclick="selectBuildingUnit('${unit.id}')"
+          class="unit-window ${isSelected ? 'active' : ''} ${isBooked ? 'booked' : ''} p-3 rounded flex justify-between items-center"
+        >
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="hud-font text-xs font-bold text-white">SUITE ${unit.unitNumber}</span>
+              <span class="text-[8px] px-2 py-0.5 rounded font-mono ${isBooked ? 'status-badge-reserved' : 'status-badge-available'}">
+                ${unit.status}
+              </span>
+            </div>
+            <div class="text-[10px] text-white/60 font-light">${unit.title}</div>
+            <div class="text-[9px] text-white/40 font-mono mt-0.5">${unit.area} • ${unit.beds}</div>
+          </div>
+
+          <div class="text-right">
+            <span class="hud-font text-xs font-bold text-gold block">$${unit.priceNight.toLocaleString()}</span>
+            <span class="text-[7px] uppercase tracking-wider text-white/40 font-mono">PER NIGHT</span>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+window.selectBuildingUnit = function(unitId) {
+  currentSelectedUnitId = unitId;
+  renderBuildingFacade();
+  renderUnitInspector(unitId);
+};
+
+function renderUnitInspector(unitId) {
+  const container = document.getElementById('unit-inspector-panel');
+  if (!container) return;
+
+  const unit = buildingData.units.find(u => u.id === unitId) || buildingData.units[0];
+  const isBooked = unit.status === 'RESERVED';
+
+  let featuresList = unit.features.map(f => `
+    <li class="flex items-center gap-2 text-xs text-white/80">
+      <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+      <span>${f}</span>
+    </li>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="flex flex-col gap-4">
+      <div class="relative w-full h-44 rounded overflow-hidden border border-white/10 group">
+        <img src="${unit.image}" alt="${unit.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end">
+          <div>
+            <span class="text-[8px] uppercase tracking-[0.25em] text-gold font-bold hud-font">${unit.badge}</span>
+            <h4 class="text-base font-light text-white uppercase tracking-wider">${unit.title}</h4>
+          </div>
+          <span class="text-sm font-bold text-gold hud-font">$${unit.priceNight.toLocaleString()} <span class="text-[8px] text-white/40">/ NIGHT</span></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-[9px] hud-font bg-white/5 p-3 rounded border border-white/10">
+        <div>
+          <span class="text-white/40 block">FLOOR LEVEL</span>
+          <span class="text-white font-semibold">LEVEL 0${unit.floor}</span>
+        </div>
+        <div>
+          <span class="text-white/40 block">TOTAL AREA</span>
+          <span class="text-white font-semibold">${unit.area}</span>
+        </div>
+        <div>
+          <span class="text-white/40 block">CONFIG</span>
+          <span class="text-white font-semibold">${unit.beds}</span>
+        </div>
+        <div>
+          <span class="text-white/40 block">ORIENTATION</span>
+          <span class="text-white font-semibold">${unit.view}</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 border-t border-white/10 pt-3">
+        <span class="text-[9px] uppercase tracking-widest text-gold font-semibold hud-font">KEY AMENITIES & FEATURES</span>
+        <ul class="flex flex-col gap-1.5">
+          ${featuresList}
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-4 mt-6">
+      <div class="flex justify-between items-center mb-3 text-xs hud-font">
+        <span class="text-white/50">VALUATION / SALE:</span>
+        <span class="text-white font-bold">${unit.priceSale}</span>
+      </div>
+      <button 
+        onclick="openBookingModal('${unit.id}')"
+        ${isBooked ? 'disabled' : ''}
+        class="w-full py-4 ${isBooked ? 'bg-white/10 text-white/40 cursor-not-allowed' : 'bg-gold text-black hover:bg-white'} text-xs uppercase tracking-[0.2em] font-semibold transition-colors duration-300 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+        ${isBooked ? 'RESIDENCE RESERVED' : `INITIATE RESERVATION // SUITE ${unit.unitNumber}`}
+      </button>
+    </div>
+  `;
+}
+
+// Navigation Helpers
+window.scrollToBuildingSection = function() {
+  const section = document.getElementById('building-booking-section');
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
+};
+
+window.mobileNavToBuilding = function() {
+  window.toggleMobileMenu();
+  window.scrollToBuildingSection();
+};
+
+// Booking Modal Controls
+window.openBookingModal = function(unitId) {
+  const targetId = unitId || currentSelectedUnitId || '501';
+  const unit = buildingData.units.find(u => u.id === targetId) || buildingData.units[0];
+
+  const modal = document.getElementById('booking-modal');
+  const content = document.getElementById('booking-modal-content');
+  if (!modal || !content) return;
+
+  document.getElementById('booking-unit-id').value = unit.id;
+  document.getElementById('booking-unit-title').textContent = `Reserve Suite ${unit.unitNumber}`;
+  document.getElementById('booking-unit-subtitle').textContent = unit.subtitle;
+  document.getElementById('booking-unit-specs').textContent = `Floor 0${unit.floor} • ${unit.area} • ${unit.beds}`;
+  document.getElementById('booking-unit-price').textContent = `$${unit.priceNight.toLocaleString()} / night`;
+
+  // Default dates
+  const today = new Date();
+  const checkinDate = new Date(today);
+  checkinDate.setDate(today.getDate() + 3);
+  const checkoutDate = new Date(today);
+  checkoutDate.setDate(today.getDate() + 6);
+
+  document.getElementById('booking-checkin').value = checkinDate.toISOString().split('T')[0];
+  document.getElementById('booking-checkout').value = checkoutDate.toISOString().split('T')[0];
+
+  calculateBookingTotal();
+
+  modal.classList.remove('pointer-events-none');
+  modal.classList.add('opacity-100');
+  content.classList.remove('scale-95');
+  content.classList.add('scale-100');
+};
+
+window.closeBookingModal = function() {
+  const modal = document.getElementById('booking-modal');
+  const content = document.getElementById('booking-modal-content');
+  if (!modal || !content) return;
+
+  modal.classList.add('pointer-events-none');
+  modal.classList.remove('opacity-100');
+  content.classList.remove('scale-100');
+  content.classList.add('scale-95');
+};
+
+window.calculateBookingTotal = function() {
+  const unitId = document.getElementById('booking-unit-id').value || '501';
+  const unit = buildingData.units.find(u => u.id === unitId) || buildingData.units[0];
+
+  const checkinVal = document.getElementById('booking-checkin').value;
+  const checkoutVal = document.getElementById('booking-checkout').value;
+
+  let nights = 1;
+  if (checkinVal && checkoutVal) {
+    const d1 = new Date(checkinVal);
+    const d2 = new Date(checkoutVal);
+    const diffTime = d2 - d1;
+    nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+  }
+
+  let addonsTotal = 0;
+  if (document.getElementById('addon-helipad').checked) addonsTotal += parseFloat(document.getElementById('addon-helipad').value);
+  if (document.getElementById('addon-chef').checked) addonsTotal += parseFloat(document.getElementById('addon-chef').value) * nights;
+  if (document.getElementById('addon-yacht').checked) addonsTotal += parseFloat(document.getElementById('addon-yacht').value) * nights;
+  if (document.getElementById('addon-garage').checked) addonsTotal += parseFloat(document.getElementById('addon-garage').value) * nights;
+
+  const baseTotal = nights * unit.priceNight;
+  const subtotal = baseTotal + addonsTotal;
+  const taxes = subtotal * 0.10;
+  const grandTotal = subtotal + taxes;
+
+  document.getElementById('summary-nights').textContent = `${nights} Night(s) ($${baseTotal.toLocaleString()} USD)`;
+  document.getElementById('summary-addons').textContent = `$${addonsTotal.toLocaleString()}`;
+  document.getElementById('summary-taxes').textContent = `$${taxes.toLocaleString(undefined, {maximumFractionDigits: 0})}`;
+  document.getElementById('summary-total').textContent = `$${grandTotal.toLocaleString(undefined, {maximumFractionDigits: 0})} USD`;
+};
+
+window.submitBookingForm = function(e) {
+  e.preventDefault();
+
+  const unitId = document.getElementById('booking-unit-id').value || '501';
+  const unit = buildingData.units.find(u => u.id === unitId) || buildingData.units[0];
+
+  const checkin = document.getElementById('booking-checkin').value;
+  const checkout = document.getElementById('booking-checkout').value;
+  const guests = document.getElementById('booking-guests').value;
+  const grandTotalText = document.getElementById('summary-total').textContent;
+
+  // Generate reference number
+  const refNum = 'KRN-' + Math.floor(100000 + Math.random() * 900000);
+
+  // Update confirmation modal
+  document.getElementById('confirm-ref').textContent = refNum;
+  document.getElementById('confirm-unit').textContent = `SUITE ${unit.unitNumber} (${unit.title})`;
+  document.getElementById('confirm-dates').textContent = `${checkin} to ${checkout}`;
+  document.getElementById('confirm-guests').textContent = `${guests} Guest(s)`;
+  document.getElementById('confirm-total').textContent = grandTotalText;
+
+  // Close booking modal and open confirmation dossier modal
+  closeBookingModal();
+
+  const confirmModal = document.getElementById('booking-confirmation-modal');
+  if (confirmModal) {
+    confirmModal.classList.remove('pointer-events-none');
+    confirmModal.classList.add('opacity-100');
+  }
+
+  // Toast
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-message');
+  if (toast && toastMsg) {
+    toastMsg.textContent = `Reservation Dossier ${refNum} Issued!`;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 5000);
+  }
+};
+
+window.closeConfirmationModal = function() {
+  const modal = document.getElementById('booking-confirmation-modal');
+  if (modal) {
+    modal.classList.add('pointer-events-none');
+    modal.classList.remove('opacity-100');
+  }
+};
+

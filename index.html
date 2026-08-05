@@ -73,12 +73,14 @@
           </a>
 
           <!-- Middle Quick Navigation Links (Desktop) -->
-          <nav class="hidden lg:flex items-center gap-10 text-[9px] uppercase tracking-[0.3em] text-white/50">
+          <nav class="hidden lg:flex items-center gap-8 text-[9px] uppercase tracking-[0.3em] text-white/50">
             <button onclick="scrollToPhase(0)" class="nav-link-premium hover:text-white hover:scale-105 transition-all duration-300">01 / Construction</button>
             <span class="text-white/10">|</span>
             <button onclick="scrollToPhase(0.34)" class="nav-link-premium hover:text-white hover:scale-105 transition-all duration-300">02 / Residence</button>
             <span class="text-white/10">|</span>
             <button onclick="scrollToPhase(0.67)" class="nav-link-premium hover:text-white hover:scale-105 transition-all duration-300">03 / Garage & Fleet</button>
+            <span class="text-white/10">|</span>
+            <button onclick="scrollToBuildingSection()" class="nav-link-premium text-gold hover:text-white hover:scale-105 transition-all duration-300 font-semibold">04 / Book Suite</button>
           </nav>
 
           <!-- Right: Audio, Inquire and Burger Toggle -->
@@ -94,7 +96,10 @@
               </div>
             </button>
             
-            <!-- Inquire CTA Button (Desktop) -->
+            <!-- Book & Inquire CTA Buttons (Desktop) -->
+            <button onclick="openBookingModal()" class="hidden sm:block mr-3 px-5 py-3 border border-gold bg-gold/10 hover:bg-gold hover:text-black text-gold text-[9px] uppercase tracking-[0.25em] transition-all duration-300 font-semibold backdrop-blur-sm shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+              BOOK SUITE
+            </button>
             <button onclick="openInquiryModal()" class="hidden sm:block px-5 py-3 border border-white/20 hover:border-gold hover:text-gold text-[9px] uppercase tracking-[0.25em] transition-all duration-300 font-semibold bg-black/15 backdrop-blur-sm">
               INQUIRE NOW
             </button>
@@ -298,7 +303,58 @@
     </div> <!-- End Sticky Window -->
   </div> <!-- End Scroll Container Wrapper -->
 
-  <!-- B. LUXURY STATIC FOOTER (Scrolls into view after the sticky flight) -->
+  <!-- B. INTERACTIVE LUXURY BUILDING & APARTMENT BOOKING SECTION -->
+  <section id="building-booking-section" class="relative bg-black text-white py-20 md:py-28 px-4 sm:px-8 md:px-16 border-t border-white/10 z-50 text-left">
+    <div class="max-w-7xl mx-auto flex flex-col gap-12">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/10 pb-8">
+        <div>
+          <span class="text-[9px] uppercase tracking-[0.35em] text-gold font-semibold block mb-2 hud-font">KRONOS ESTATE // INTERACTIVE RESIDENCES FACADE</span>
+          <h2 class="font-extralight text-3xl sm:text-5xl md:text-6xl tracking-[0.15em] uppercase text-white leading-tight">
+            Reserve Your Private Sanctuary
+          </h2>
+        </div>
+        <p class="text-xs text-white/50 max-w-md leading-relaxed font-light">
+          Explore our architectural tower facade. Select any floor level or individual residence window to inspect detailed floorplans, specs, and initiate real-time reservation.
+        </p>
+      </div>
+
+      <!-- Floor Filter Tabs Strip -->
+      <div class="flex flex-wrap gap-2 hud-font text-[9px] uppercase tracking-[0.2em] border-b border-white/5 pb-6" id="floor-tabs-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Main Interactive Building Diagram & Unit Inspector Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Architectural Building Visual Cutaway Facade (7 cols) -->
+        <div class="lg:col-span-7 building-facade-container p-6 md:p-8 rounded-lg relative overflow-hidden">
+          <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-2 h-2 rounded-full bg-gold animate-ping"></div>
+              <span class="hud-font text-[10px] uppercase tracking-widest text-gold font-semibold">TOWER FACADE MATRIX</span>
+            </div>
+            <span class="hud-font text-[9px] text-white/40">SELECTABLE UNITS</span>
+          </div>
+
+          <!-- Stalking Multi-Floor Building Structure -->
+          <div class="flex flex-col gap-4" id="building-visual-facade">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Active Selected Unit Detailed Inspector Panel (5 cols) -->
+        <div class="lg:col-span-5 glass-panel-heavy p-6 md:p-8 rounded-lg flex flex-col justify-between border border-gold/20 sticky top-12 min-h-[480px]" id="unit-inspector-panel">
+          <!-- Dynamically updated by JS when hovering/clicking units -->
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- C. LUXURY STATIC FOOTER (Scrolls into view after the sticky flight) -->
   <footer class="relative bg-charcoal text-white py-20 px-6 md:px-16 border-t border-white/10 z-50 text-left">
     <div class="max-w-7xl mx-auto flex flex-col gap-16">
       
@@ -380,16 +436,17 @@
       <button onclick="mobileNavTo(0)" class="hover:text-gold text-left transition-colors duration-300">01 / Construction</button>
       <button onclick="mobileNavTo(0.34)" class="hover:text-gold text-left transition-colors duration-300">02 / Residence</button>
       <button onclick="mobileNavTo(0.67)" class="hover:text-gold text-left transition-colors duration-300">03 / Garage & Fleet</button>
+      <button onclick="mobileNavToBuilding()" class="text-gold hover:text-white text-left transition-colors duration-300 font-normal">04 / Book Residence</button>
       
       <div class="w-12 h-[1px] bg-white/10 my-2"></div>
       
       <!-- Audio Toggle Button (Mobile) -->
       <button onclick="mobileToggleAudio()" class="hover:text-gold text-left transition-colors duration-300 flex items-center gap-3">
-        <span>04 / AMBIENT SOUND</span>
+        <span>05 / AMBIENT SOUND</span>
         <span id="mobile-audio-status" class="text-[9px] uppercase tracking-[0.2em] text-gold font-bold bg-gold/10 px-2 py-0.5 rounded">OFF</span>
       </button>
       
-      <button onclick="mobileNavToInquire()" class="hover:text-gold text-left transition-colors duration-300">05 / Inquire Now</button>
+      <button onclick="mobileNavToInquire()" class="hover:text-gold text-left transition-colors duration-300">06 / Inquire Now</button>
     </div>
     
     <!-- Footer Coordinates -->
@@ -469,6 +526,189 @@
           SUBMIT ACQUISITION DOSSIER
         </button>
       </form>
+  </div>
+
+  <!-- F. LUXURY APARTMENT BOOKING MODAL (z-[100]) -->
+  <div id="booking-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/85 backdrop-blur-lg" onclick="closeBookingModal()"></div>
+    
+    <!-- Modal Window -->
+    <div class="relative w-full max-w-2xl mx-4 glass-panel-heavy p-6 sm:p-10 rounded-lg transform scale-95 transition-all duration-500 max-h-[90vh] overflow-y-auto custom-scrollbar" id="booking-modal-content">
+      <!-- Close Button -->
+      <button onclick="closeBookingModal()" class="absolute top-6 right-6 text-white/40 hover:text-white transition-colors duration-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold block mb-1 hud-font">KRONOS RESIDENCES // RESERVATION ENGINE</span>
+      <h3 class="text-2xl sm:text-3xl font-light tracking-[0.1em] uppercase mb-4 text-white" id="booking-unit-title">Reserve Residence</h3>
+
+      <!-- Dynamic Form Container -->
+      <form id="booking-form" onsubmit="submitBookingForm(event)" class="flex flex-col gap-5 text-left pointer-events-auto">
+        <!-- Hidden Unit ID -->
+        <input type="hidden" id="booking-unit-id" value="">
+
+        <!-- Unit Highlight Banner -->
+        <div class="bg-white/5 border border-gold/30 p-4 rounded flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div>
+            <span class="text-[9px] uppercase tracking-widest text-gold block font-semibold hud-font" id="booking-unit-subtitle">PENTHOUSE</span>
+            <div class="text-xs font-light text-white/80" id="booking-unit-specs">Floor 05 • 320 m² • 4 Bedrooms</div>
+          </div>
+          <div class="text-left sm:text-right">
+            <span class="text-[9px] uppercase tracking-widest text-white/40 block hud-font">RATE</span>
+            <span class="text-lg font-light text-gold hud-font" id="booking-unit-price">$2,400 / night</span>
+          </div>
+        </div>
+
+        <!-- Date Range Selection -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1.5 hud-font">CHECK-IN DATE</label>
+            <input type="date" id="booking-checkin" required class="w-full px-4 py-3 premium-input text-xs rounded" onchange="calculateBookingTotal()">
+          </div>
+          <div>
+            <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1.5 hud-font">CHECK-OUT DATE</label>
+            <input type="date" id="booking-checkout" required class="w-full px-4 py-3 premium-input text-xs rounded" onchange="calculateBookingTotal()">
+          </div>
+        </div>
+
+        <!-- Guests Selector -->
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1.5 hud-font">GUESTS</label>
+          <select id="booking-guests" class="w-full px-4 py-3 premium-input text-xs rounded text-white appearance-none bg-black cursor-pointer" onchange="calculateBookingTotal()">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5+ Guests (VIP Party)</option>
+          </select>
+        </div>
+
+        <!-- VIP Concierge Add-ons -->
+        <div class="border-t border-white/10 pt-4">
+          <label class="block text-[9px] uppercase tracking-widest text-gold font-semibold mb-3 hud-font">OPTIONAL VIP CONCIERGE SERVICES</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-white/80">
+            <label class="flex items-center gap-2.5 p-3 bg-white/5 rounded border border-white/10 cursor-pointer hover:border-gold/50 transition-colors">
+              <input type="checkbox" id="addon-helipad" value="450" class="custom-checkbox" onchange="calculateBookingTotal()">
+              <div>
+                <span class="block text-xs font-medium">Helipad Transfer</span>
+                <span class="text-[9px] text-white/40 font-mono">+$450 / leg</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-3 bg-white/5 rounded border border-white/10 cursor-pointer hover:border-gold/50 transition-colors">
+              <input type="checkbox" id="addon-chef" value="600" class="custom-checkbox" onchange="calculateBookingTotal()">
+              <div>
+                <span class="block text-xs font-medium">Personal Chef & Butler</span>
+                <span class="text-[9px] text-white/40 font-mono">+$600 / day</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-3 bg-white/5 rounded border border-white/10 cursor-pointer hover:border-gold/50 transition-colors">
+              <input type="checkbox" id="addon-yacht" value="1200" class="custom-checkbox" onchange="calculateBookingTotal()">
+              <div>
+                <span class="block text-xs font-medium">Amalfi Yacht Charter</span>
+                <span class="text-[9px] text-white/40 font-mono">+$1,200 / day</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-3 bg-white/5 rounded border border-white/10 cursor-pointer hover:border-gold/50 transition-colors">
+              <input type="checkbox" id="addon-garage" value="350" class="custom-checkbox" onchange="calculateBookingTotal()">
+              <div>
+                <span class="block text-xs font-medium">Supercar Vault Access</span>
+                <span class="text-[9px] text-white/40 font-mono">+$350 / day</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="border-t border-white/10 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1.5 hud-font">FULL NAME</label>
+            <input type="text" id="booking-name" required class="w-full px-4 py-3 premium-input text-xs rounded" placeholder="e.g. Lord Marcus Vance">
+          </div>
+          <div>
+            <label class="block text-[9px] uppercase tracking-widest text-white/40 mb-1.5 hud-font">EMAIL ADDRESS</label>
+            <input type="email" id="booking-email" required class="w-full px-4 py-3 premium-input text-xs rounded" placeholder="e.g. marcus@vance.com">
+          </div>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="bg-black/50 border border-gold/30 p-4 rounded flex flex-col gap-2 hud-font text-xs">
+          <div class="flex justify-between text-white/60">
+            <span>STAY DURATION:</span>
+            <span id="summary-nights" class="font-mono text-white">1 Night(s)</span>
+          </div>
+          <div class="flex justify-between text-white/60">
+            <span>CONCIERGE ADD-ONS:</span>
+            <span id="summary-addons" class="font-mono text-white">$0</span>
+          </div>
+          <div class="flex justify-between text-white/60">
+            <span>TAXES & CONCIERGE FEE (10%):</span>
+            <span id="summary-taxes" class="font-mono text-white">$0</span>
+          </div>
+          <div class="border-t border-white/10 pt-2 flex justify-between text-sm font-bold text-gold">
+            <span>TOTAL ESTIMATED INVESTMENT:</span>
+            <span id="summary-total" class="font-mono text-gold text-lg">$0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-gold text-black font-semibold text-xs uppercase tracking-[0.2em] hover:bg-white transition-colors duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+          CONFIRM RESERVATION & GENERATE DOSSIER
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- G. RESERVATION RECEIPT CONFIRMATION DOSSIER MODAL (z-[110]) -->
+  <div id="booking-confirmation-modal" class="fixed inset-0 z-[110] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-xl" onclick="closeConfirmationModal()"></div>
+    <div class="relative w-full max-w-lg mx-4 glass-panel-heavy p-8 sm:p-10 rounded-lg text-center transform scale-95 transition-all duration-500 border border-gold/40">
+      <button onclick="closeConfirmationModal()" class="absolute top-6 right-6 text-white/40 hover:text-white transition-colors duration-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="w-16 h-16 rounded-full bg-gold/10 border border-gold text-gold flex items-center justify-center mx-auto mb-4 animate-pulse">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold block mb-1 hud-font">RESERVATION CONFIRMED</span>
+      <h3 class="text-2xl font-light tracking-[0.1em] uppercase mb-2 text-white">Acquisition Dossier Issued</h3>
+      <p class="text-xs text-white/50 mb-6 font-light">Your private sanctuary reservation has been logged into the Kronos VIP Concierge Matrix.</p>
+
+      <div class="bg-white/5 border border-white/10 p-5 rounded text-left flex flex-col gap-2.5 hud-font text-xs mb-6">
+        <div class="flex justify-between border-b border-white/10 pb-2">
+          <span class="text-white/40">DOSSIER REF:</span>
+          <span class="text-gold font-mono font-bold" id="confirm-ref">KRN-000000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-white/40">RESERVED SUITE:</span>
+          <span class="text-white" id="confirm-unit">--</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-white/40">CHECK-IN / OUT:</span>
+          <span class="text-white" id="confirm-dates">--</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-white/40">GUESTS:</span>
+          <span class="text-white" id="confirm-guests">--</span>
+        </div>
+        <div class="flex justify-between border-t border-white/10 pt-2 font-bold">
+          <span class="text-gold">TOTAL INVESTMENT:</span>
+          <span class="text-gold font-mono text-sm" id="confirm-total">--</span>
+        </div>
+      </div>
+
+      <button onclick="closeConfirmationModal()" class="w-full py-4 bg-gold text-black font-semibold text-xs uppercase tracking-[0.2em] hover:bg-white transition-colors duration-300">
+        RETURN TO KRONOS DEVELOPMENTS
+      </button>
     </div>
   </div>
 
