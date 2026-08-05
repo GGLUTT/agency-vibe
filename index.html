@@ -303,50 +303,59 @@
     </div> <!-- End Sticky Window -->
   </div> <!-- End Scroll Container Wrapper -->
 
-  <!-- B. INTERACTIVE LUXURY BUILDING & APARTMENT BOOKING SECTION -->
+  <!-- B. INTERACTIVE LUXURY BUILDING & 3D FLOORPLAN BOOKING SECTION -->
   <section id="building-booking-section" class="relative bg-black text-white py-20 md:py-28 px-4 sm:px-8 md:px-16 border-t border-white/10 z-50 text-left">
-    <div class="max-w-7xl mx-auto flex flex-col gap-12">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10">
       
       <!-- Section Header -->
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/10 pb-8">
         <div>
-          <span class="text-[9px] uppercase tracking-[0.35em] text-gold font-semibold block mb-2 hud-font">KRONOS ESTATE // INTERACTIVE RESIDENCES FACADE</span>
+          <span class="text-[9px] uppercase tracking-[0.35em] text-gold font-semibold block mb-2 hud-font">KRONOS ESTATE // ARCHITECTURAL 3D CUTAWAY & FACADE MATRIX</span>
           <h2 class="font-extralight text-3xl sm:text-5xl md:text-6xl tracking-[0.15em] uppercase text-white leading-tight">
-            Reserve Your Private Sanctuary
+            Select Sanctuary Room
           </h2>
         </div>
         <p class="text-xs text-white/50 max-w-md leading-relaxed font-light">
-          Explore our architectural tower facade. Select any floor level or individual residence window to inspect detailed floorplans, specs, and initiate real-time reservation.
+          Explore our top-down 3D architectural floorplan cutaway. Click on any room cell (Master Suite, Living Salon, Sky Terrace, Hydro Spa) to view specs, interior renders, and reserve directly.
         </p>
       </div>
 
-      <!-- Floor Filter Tabs Strip -->
-      <div class="flex flex-wrap gap-2 hud-font text-[9px] uppercase tracking-[0.2em] border-b border-white/5 pb-6" id="floor-tabs-container">
-        <!-- Rendered by JS -->
-      </div>
+      <!-- View Mode & Floor Selector Bar -->
+      <div class="flex flex-wrap justify-between items-center gap-4 border-b border-white/5 pb-6">
+        <!-- View Mode Switcher Tabs -->
+        <div class="flex items-center gap-2 bg-white/5 p-1 rounded border border-white/10 text-[9px] hud-font uppercase tracking-widest" id="view-mode-switcher">
+          <button onclick="switchBookingViewMode('cutaway')" id="view-tab-cutaway" class="view-mode-tab active px-4 py-2 rounded flex items-center gap-2 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>3D TOP-DOWN FLOORPLAN</span>
+          </button>
 
-      <!-- Main Interactive Building Diagram & Unit Inspector Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left: Architectural Building Visual Cutaway Facade (7 cols) -->
-        <div class="lg:col-span-7 building-facade-container p-6 md:p-8 rounded-lg relative overflow-hidden">
-          <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-2 h-2 rounded-full bg-gold animate-ping"></div>
-              <span class="hud-font text-[10px] uppercase tracking-widest text-gold font-semibold">TOWER FACADE MATRIX</span>
-            </div>
-            <span class="hud-font text-[9px] text-white/40">SELECTABLE UNITS</span>
-          </div>
-
-          <!-- Stalking Multi-Floor Building Structure -->
-          <div class="flex flex-col gap-4" id="building-visual-facade">
-            <!-- Dynamically populated by JS -->
-          </div>
+          <button onclick="switchBookingViewMode('facade')" id="view-tab-facade" class="view-mode-tab text-white/60 hover:text-white px-4 py-2 rounded flex items-center gap-2 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4"/>
+            </svg>
+            <span>BUILDING TOWER FACADE</span>
+          </button>
         </div>
 
-        <!-- Right: Active Selected Unit Detailed Inspector Panel (5 cols) -->
-        <div class="lg:col-span-5 glass-panel-heavy p-6 md:p-8 rounded-lg flex flex-col justify-between border border-gold/20 sticky top-12 min-h-[480px]" id="unit-inspector-panel">
-          <!-- Dynamically updated by JS when hovering/clicking units -->
+        <!-- Floor Filter Tabs Strip -->
+        <div class="flex flex-wrap gap-2 hud-font text-[9px] uppercase tracking-[0.2em]" id="floor-tabs-container">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Main Interactive Container: Floorplan Cutaway OR Facade -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Interactive Architectural Diagram View (7 cols) -->
+        <div class="lg:col-span-7 floorplan-cutaway-frame p-4 sm:p-6 md:p-8 rounded-lg relative overflow-hidden min-h-[520px]" id="interactive-diagram-container">
+          <!-- Rendered dynamically by JS (Top-Down Architectural Floorplan or Building Facade) -->
+        </div>
+
+        <!-- Right Column: Active Room Inspector Panel (5 cols) -->
+        <div class="lg:col-span-5 glass-panel-heavy p-6 md:p-8 rounded-lg flex flex-col justify-between border border-gold/20 sticky top-12 min-h-[520px]" id="unit-inspector-panel">
+          <!-- Dynamically updated by JS when hovering/clicking rooms or units -->
         </div>
 
       </div>

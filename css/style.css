@@ -335,19 +335,63 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   accent-color: var(--color-gold);
 }
 
-/* Mobile Responsiveness Tweaks */
-@media (max-width: 768px) {
-  .building-facade-container {
-    padding: 1rem;
-  }
-  .unit-window {
-    min-height: 48px;
-  }
-  #booking-modal-content, #inquiry-modal-content {
-    max-height: 90vh;
-    overflow-y: auto;
-  }
+/* 3D Top-Down Architectural Cutaway Floorplan Styles */
+.floorplan-cutaway-frame {
+  background: #0f1015;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 0, 0, 0.9);
+  position: relative;
 }
+
+.floorplan-grid-overlay {
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.floorplan-room-card {
+  position: relative;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 22, 28, 0.7);
+  backdrop-filter: blur(8px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.floorplan-room-card:hover, .floorplan-room-card.active {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+  transform: translateY(-3px);
+}
+
+.floorplan-room-card.booked {
+  background: rgba(255, 50, 50, 0.06);
+  border-color: rgba(255, 50, 50, 0.25);
+  cursor: not-allowed;
+}
+
+.floorplan-room-card.booked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.floorplan-wall-thick {
+  background-color: #1b1e26;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.view-mode-tab {
+  transition: all 0.3s ease;
+}
+.view-mode-tab.active {
+  background: var(--color-gold) !important;
+  color: #000 !important;
+  font-weight: 700;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
 
 
 
